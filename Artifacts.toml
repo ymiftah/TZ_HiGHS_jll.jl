@@ -1,0 +1,45 @@
+[[TZ_HiGHS]]
+arch = "aarch64"
+git-tree-sha1 = "f6bf4bf8480c84aa7eae4480773775c1215b5d9c"
+os = "macos"
+
+    [[TZ_HiGHS.download]]
+    sha256 = "396f13afaba99ae94ecb13fe70b9c6536514dc426774cc834405eeb023bdfb64"
+    url = "https://github.com/ymiftah/TZ_HiGHS_jll.jl/releases/download/TZ_HiGHS-v1.16.1+0/TZ_HiGHS.v1.16.1.aarch64-apple-darwin.tar.gz"
+[[TZ_HiGHS]]
+arch = "aarch64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "70fa1090941bf7cca8bc4184fde61b1416d3360e"
+libc = "glibc"
+os = "linux"
+
+    [[TZ_HiGHS.download]]
+    sha256 = "2d32de9b2993483b97e51c94f07e462d708228711f02badf0ec657465e249cc1"
+    url = "https://github.com/ymiftah/TZ_HiGHS_jll.jl/releases/download/TZ_HiGHS-v1.16.1+0/TZ_HiGHS.v1.16.1.aarch64-linux-gnu-cxx11.tar.gz"
+[[TZ_HiGHS]]
+arch = "x86_64"
+git-tree-sha1 = "091e0e7fd0d3717a7a4572a4143d497fcd88c810"
+os = "macos"
+
+    [[TZ_HiGHS.download]]
+    sha256 = "b2181eb48181fea9450da7862470a827bcd576b13c1c751ccabdefe651f71e91"
+    url = "https://github.com/ymiftah/TZ_HiGHS_jll.jl/releases/download/TZ_HiGHS-v1.16.1+0/TZ_HiGHS.v1.16.1.x86_64-apple-darwin.tar.gz"
+[[TZ_HiGHS]]
+arch = "x86_64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "9095ad4cebd842f8b14a481eef4dda6abd93bee2"
+libc = "glibc"
+os = "linux"
+
+    [[TZ_HiGHS.download]]
+    sha256 = "760f1ed01df2b0a527e73fa42fae666bae1aeda50417db03601724a486d6fe03"
+    url = "https://github.com/ymiftah/TZ_HiGHS_jll.jl/releases/download/TZ_HiGHS-v1.16.1+0/TZ_HiGHS.v1.16.1.x86_64-linux-gnu-cxx11.tar.gz"
+[[TZ_HiGHS]]
+arch = "x86_64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "867055440cc2afb5626d2b843bf868a45d4dc22c"
+os = "windows"
+
+    [[TZ_HiGHS.download]]
+    sha256 = "59de2deb65e6893ec3b90bcdce14cb71118e9fb722dae1b3ff30555dd0e05d06"
+    url = "https://github.com/ymiftah/TZ_HiGHS_jll.jl/releases/download/TZ_HiGHS-v1.16.1+0/TZ_HiGHS.v1.16.1.x86_64-w64-mingw32-cxx11.tar.gz"
