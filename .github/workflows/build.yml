@@ -1,0 +1,67 @@
+name: Build and deploy TZ_HiGHS_jll
+
+on:
+  push:
+    branches:
+      - builder
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - x86_64-linux-gnu-cxx11
+          - aarch64-linux-gnu-cxx11
+          - aarch64-apple-darwin
+          - x86_64-apple-darwin
+          - x86_64-w64-mingw32-cxx11
+    env:
+      BINARYBUILDER_RUNNER: "privileged"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.10"
+      - name: Install BinaryBuilder
+        run: julia --color=yes -e 'using Pkg; Pkg.add("BinaryBuilder")'
+      - name: Build ${{ matrix.target }}
+        run: julia --color=yes build_tarballs.jl ${{ matrix.target }} --verbose
+      - name: Upload built tarball
+        uses: actions/upload-artifact@v4
+        with:
+          name: products-${{ matrix.target }}
+          path: products/*
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.10"
+      - name: Download built tarballs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: products-*
+          path: products
+          merge-multiple: true
+      - name: Configure git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Install BinaryBuilder
+        run: julia --color=yes -e 'using Pkg; Pkg.add("BinaryBuilder")'
+      - name: Deploy JLL and release assets
+        run: julia --color=yes build_tarballs.jl --skip-build --verbose --deploy="ymiftah/TZ_HiGHS_jll.jl"
