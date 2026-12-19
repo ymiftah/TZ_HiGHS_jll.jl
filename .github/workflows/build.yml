@@ -23,6 +23,7 @@ jobs:
           - x86_64-w64-mingw32-cxx11
     env:
       BINARYBUILDER_RUNNER: "privileged"
+      BINARYBUILDER_AUTOMATIC_APPLE: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: julia-actions/setup-julia@v2
@@ -46,6 +47,7 @@ jobs:
       contents: write
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BINARYBUILDER_AUTOMATIC_APPLE: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: julia-actions/setup-julia@v2
